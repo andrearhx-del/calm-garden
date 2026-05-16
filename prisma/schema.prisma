@@ -1,0 +1,74 @@
+// This is your Prisma schema file
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// 1. The User Table (Hooked up for NextAuth)
+model User {
+  id            String         @id @default(cuid())
+  name          String?
+  email         String?        @unique
+  password      String?        // Since we are using credentials auth
+  xp            Int            @default(0)
+  streak        Int            @default(0)
+  createdAt     DateTime       @default(now())
+  bio           String?        @default("Taking care of myself every day helps me show up as my best self.")
+  
+  // A user can have many journal entries and many plants
+  entries       JournalEntry[]
+  plants        Plant[]
+
+  settings      UserSettings?
+}
+
+// 2. The Journal Entry Table
+model JournalEntry {
+  id          String   @id @default(cuid())
+  title       String
+  text        String
+  moodEmoji   String
+  moodLabel   String
+  tags        String   // We can store tags as a comma-separated string
+  createdAt   DateTime @default(now())
+  
+  // Connects this entry to a specific user
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// 3. The Garden Collection Table
+model Plant {
+  id          String   @id @default(cuid())
+  name        String
+  type        String
+  emoji       String
+  status      String   @default("Sprout")
+  progress    Int      @default(0)
+  locked      Boolean  @default(true)
+  
+  // Connects this plant to a specific user
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// 4. User settings table
+model UserSettings {
+  id                  String   @id @default(cuid())
+  userId              String   @unique
+  user                User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  birthday            String?  // Saved as formatted string or empty
+  timeZone            String   @default("GMT+0 Greenwich Mean Time")
+  reminderTime        String   @default("Daily at 8:00 AM")
+  theme               String   @default("Light Green")
+  dailyReminder       Boolean  @default(true)
+  motivationalNotifs  Boolean  @default(true)
+  weeklySummary       Boolean  @default(false)
+  soundEffects        Boolean  @default(false)
+  language            String   @default("English")
+}
