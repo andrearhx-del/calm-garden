@@ -387,12 +387,12 @@ export default function Tools() {
                 <div className="space-y-1.5 pt-1">
                   <span className="text-[9px] font-black uppercase tracking-widest text-calm-textLight dark:text-dark-textLight block">Support Resources</span>
                   <div className="p-3 bg-white dark:bg-dark-bg border border-gray-100 dark:border-dark-border px-4 rounded-xl flex justify-between items-center text-xs font-bold text-calm-text dark:text-dark-text">
-                    <span>Crisis Helpline (US)</span>
-                    <span className="text-red-500 font-mono">Call or Text 988</span>
+                    <span>Crisis Helpline</span>
+                    <span className="text-red-500 font-mono">Call or Text +233 (0) 53 141 5546</span>
                   </div>
                   <div className="p-3 bg-white dark:bg-dark-bg border border-gray-100 dark:border-dark-border px-4 rounded-xl flex justify-between items-center text-xs font-bold text-calm-text dark:text-dark-text">
-                    <span>Mental Health Support (Ghana)</span>
-                    <span className="text-calm-primary font-mono">Call 055 450 0600</span>
+                    <span>Mental Health Support</span>
+                    <span className="text-calm-primary font-mono">Call 053 141 5546</span>
                   </div>
                 </div>
               </div>
