@@ -19,10 +19,10 @@ const SOUND_FILES = {
 };
 
 const RELAXATION_VIDEOS = {
-  '2-Minute Stretch': { title: '2-Minute Stretch', desc: 'Gentle somatic desk stretches to release physical tension.', icon: '🚶‍♂️', videoUrl: 'https://www.youtube.com/embed/I0AsN78S2Zg' },
+  '2-Minute Stretch': { title: '2-Minute Stretch', desc: 'Gentle somatic desk stretches to release physical tension.', icon: '🚶‍♂️', videoUrl: 'https://www.youtube.com/watch?v=RT5YRw0CM0Q' },
   'Grounding Exercise': { title: 'Grounding Exercise', desc: '5-4-3-2-1 sensory method to calm an anxious mind.', icon: '🌱', videoUrl: 'https://www.youtube.com/embed/30VMIEmA114' },
-  'Body Scan': { title: 'Body Scan', desc: 'A progressive muscle awareness guide for nervous system regulation.', icon: '🧘‍♀️', videoUrl: 'https://www.youtube.com/embed/86m40pKVfEE' },
-  'Visualization': { title: 'Visualization', desc: 'Mental journey through a tranquil forest canopy.', icon: '👁️', videoUrl: 'https://www.youtube.com/embed/ar_W4ja7Sra' },
+  'Body Scan': { title: 'Body Scan', desc: 'A progressive muscle awareness guide for nervous system regulation.', icon: '🧘‍♀️', videoUrl: 'https://www.youtube.com/watch?v=6iDKF-TrAfE' },
+  'Visualization': { title: 'Visualization', desc: 'Mental journey through a tranquil forest canopy.', icon: '👁️', videoUrl: 'https://www.youtube.com/watch?v=TWI639oEzmE' },
 };
 
 const AFFIRMATIONS_LIST = [
